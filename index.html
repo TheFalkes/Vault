@@ -56,7 +56,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(8, 8, 10, 0.96);
+      background: rgba(8, 8, 10, 0.97);
       backdrop-filter: blur(30px);
       -webkit-backdrop-filter: blur(30px);
       display: flex;
@@ -64,7 +64,7 @@
       align-items: center;
       justify-content: space-between;
       padding: calc(var(--safe-top) + 30px) 24px calc(var(--safe-bottom) + 30px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     #lock-screen.hidden {
@@ -108,7 +108,7 @@
       height: 14px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
 
     .pin-dot.filled {
@@ -141,7 +141,7 @@
       height: 78px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       font-size: 30px;
       font-weight: 400;
@@ -149,12 +149,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.12s ease, transform 0.1s ease;
+      transition: background 0.1s ease, transform 0.08s ease;
     }
 
     .key-btn:active {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(0.94);
     }
 
     .key-btn.empty {
@@ -178,7 +178,7 @@
 
     header.app-header {
       padding: calc(var(--safe-top) + 8px) 18px 12px;
-      background: rgba(12, 12, 14, 0.85);
+      background: rgba(12, 12, 14, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
@@ -632,7 +632,7 @@
       width: 100%;
       height: 100%;
       border: none;
-      background: #fff;
+      background: #000;
     }
 
     .runner-close-pill {
@@ -640,10 +640,10 @@
       top: calc(var(--safe-top) + 4px);
       right: 14px;
       z-index: 210;
-      background: rgba(20, 20, 22, 0.85);
+      background: rgba(20, 20, 22, 0.88);
       backdrop-filter: blur(12px);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.22);
       padding: 6px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -792,18 +792,18 @@
     </div>
 
     <div class="keypad">
-      <button class="key-btn" data-key="1">1</button>
-      <button class="key-btn" data-key="2">2</button>
-      <button class="key-btn" data-key="3">3</button>
-      <button class="key-btn" data-key="4">4</button>
-      <button class="key-btn" data-key="5">5</button>
-      <button class="key-btn" data-key="6">6</button>
-      <button class="key-btn" data-key="7">7</button>
-      <button class="key-btn" data-key="8">8</button>
-      <button class="key-btn" data-key="9">9</button>
-      <button class="key-btn empty"></button>
-      <button class="key-btn" data-key="0">0</button>
-      <button class="key-btn del" id="key-del">⌫</button>
+      <button type="button" class="key-btn" data-key="1">1</button>
+      <button type="button" class="key-btn" data-key="2">2</button>
+      <button type="button" class="key-btn" data-key="3">3</button>
+      <button type="button" class="key-btn" data-key="4">4</button>
+      <button type="button" class="key-btn" data-key="5">5</button>
+      <button type="button" class="key-btn" data-key="6">6</button>
+      <button type="button" class="key-btn" data-key="7">7</button>
+      <button type="button" class="key-btn" data-key="8">8</button>
+      <button type="button" class="key-btn" data-key="9">9</button>
+      <button type="button" class="key-btn empty"></button>
+      <button type="button" class="key-btn" data-key="0">0</button>
+      <button type="button" class="key-btn del" id="key-del">⌫</button>
     </div>
   </div>
 
@@ -819,33 +819,33 @@
 
     <!-- Barre d'actions sélection multiple -->
     <div id="selection-bar">
-      <button class="sel-action" onclick="openBatchTargetModal('move')">
+      <button type="button" class="sel-action" onclick="openBatchTargetModal('move')">
         <span>Déplacer</span>
       </button>
-      <button class="sel-action" onclick="openBatchTargetModal('copy')">
+      <button type="button" class="sel-action" onclick="openBatchTargetModal('copy')">
         <span>Copier</span>
       </button>
-      <button class="sel-action danger" onclick="deleteSelectedMedia()">
+      <button type="button" class="sel-action danger" onclick="deleteSelectedMedia()">
         <span>Supprimer</span>
       </button>
     </div>
 
     <!-- Navigation basse -->
     <nav class="tab-bar" id="tab-bar">
-      <button class="tab-item active" data-tab="folders" onclick="switchTab('folders')">
+      <button type="button" class="tab-item active" data-tab="folders" onclick="switchTab('folders')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
         </svg>
         <span>Dossiers</span>
       </button>
-      <button class="tab-item" data-tab="html" onclick="switchTab('html')">
+      <button type="button" class="tab-item" data-tab="html" onclick="switchTab('html')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="16 18 22 12 16 6"></polyline>
           <polyline points="8 6 2 12 8 18"></polyline>
         </svg>
         <span>Apps HTML</span>
       </button>
-      <button class="tab-item" data-tab="reddit" onclick="switchTab('reddit')">
+      <button type="button" class="tab-item" data-tab="reddit" onclick="switchTab('reddit')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M17 13c0 2.2-2.2 4-5 4s-5-1.8-5-4"></path>
@@ -854,7 +854,7 @@
         </svg>
         <span>Reddit</span>
       </button>
-      <button class="tab-item" data-tab="settings" onclick="switchTab('settings')">
+      <button type="button" class="tab-item" data-tab="settings" onclick="switchTab('settings')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -867,9 +867,9 @@
   <!-- ================= VISIONNEUSE PLEIN ÉCRAN ================= -->
   <div id="media-viewer">
     <div class="viewer-top">
-      <button class="icon-btn" onclick="closeMediaViewer()">Fermer</button>
+      <button type="button" class="icon-btn" onclick="closeMediaViewer()">Fermer</button>
       <div id="viewer-title" style="font-size:14px; font-weight:600; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
-      <button class="icon-btn" onclick="openSingleMediaOptions()">Options</button>
+      <button type="button" class="icon-btn" onclick="openSingleMediaOptions()">Options</button>
     </div>
     <div class="viewer-stage" id="viewer-stage">
       <img id="viewer-img" style="display:none;" alt="" />
@@ -882,7 +882,7 @@
     <div class="story-bars" id="story-bars"></div>
     <div class="story-header">
       <span id="story-label" style="font-size:13px; font-weight:600;"></span>
-      <button class="icon-btn" style="height:30px; font-size:12px;" onclick="stopSlideshow()">Quitter</button>
+      <button type="button" class="icon-btn" style="height:30px; font-size:12px;" onclick="stopSlideshow()">Quitter</button>
     </div>
     <div class="story-stage" id="story-stage">
       <div class="story-tap-left" onclick="prevStory()"></div>
@@ -894,8 +894,8 @@
 
   <!-- ================= LECTEUR D'APPLICATION HTML PLEIN ÉCRAN ================= -->
   <div id="html-runner">
-    <button class="runner-close-pill" onclick="closeHtmlRunner()">Fermer l'app</button>
-    <iframe id="html-iframe" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+    <button type="button" class="runner-close-pill" onclick="closeHtmlRunner()">Fermer l'app</button>
+    <iframe id="html-iframe"></iframe>
   </div>
 
   <!-- ================= MODALE GÉNÉRIQUE ================= -->
@@ -937,18 +937,18 @@
     }
 
     document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', function () {
         if (enteredPin.length >= 4) return;
-        enteredPin += btn.dataset.key;
+        enteredPin += this.getAttribute('data-key');
         updatePinDots();
         if (enteredPin.length === 4) {
-          const validPin = localStorage.getItem(PIN_STORAGE_KEY);
+          const validPin = localStorage.getItem(PIN_STORAGE_KEY) || '0507';
           if (enteredPin === validPin) {
             setTimeout(() => {
               lockScreen.classList.add('hidden');
               enteredPin = '';
               updatePinDots();
-            }, 120);
+            }, 100);
           } else {
             const dotsEl = document.getElementById('pin-dots');
             dotsEl.classList.add('shake');
@@ -956,7 +956,7 @@
               dotsEl.classList.remove('shake');
               enteredPin = '';
               updatePinDots();
-            }, 420);
+            }, 400);
           }
         }
       });
@@ -1046,6 +1046,7 @@
     let selectedMediaIds = new Set();
     let activeSingleMedia = null;
     let pendingRedditFiles = [];
+    let currentRunnerBlobUrl = null;
 
     let edgeTouchStartX = 0;
     let edgeTouchStartY = 0;
@@ -1094,27 +1095,27 @@
         if (!currentFolderId) {
           headerTitle.textContent = 'Dossiers';
           headerLeft.innerHTML = `
-            <button class="icon-btn" onclick="openSlideshowSetup()" title="Diaporama">
+            <button type="button" class="icon-btn" onclick="openSlideshowSetup()" title="Diaporama">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
               <span>Diapo</span>
             </button>`;
           headerRight.innerHTML = `
-            <button class="icon-btn primary circle" onclick="promptCreateFolder()">+</button>`;
+            <button type="button" class="icon-btn primary circle" onclick="promptCreateFolder()">+</button>`;
           await renderFoldersList(mainView);
         } else {
           headerTitle.textContent = currentFolderName;
           if (selectionMode) {
-            headerLeft.innerHTML = `<button class="icon-btn" onclick="cancelSelection()">Annuler</button>`;
+            headerLeft.innerHTML = `<button type="button" class="icon-btn" onclick="cancelSelection()">Annuler</button>`;
             headerRight.innerHTML = `<span style="font-size:13px; color:var(--text-dim);">${selectedMediaIds.size} sélect.</span>`;
           } else {
-            headerLeft.innerHTML = `<button class="icon-btn" onclick="exitFolder()">‹ Dossiers</button>`;
-            headerRight.innerHTML = `<button class="icon-btn primary circle" onclick="document.getElementById('media-file-input').click()">+</button>`;
+            headerLeft.innerHTML = `<button type="button" class="icon-btn" onclick="exitFolder()">‹ Dossiers</button>`;
+            headerRight.innerHTML = `<button type="button" class="icon-btn primary circle" onclick="document.getElementById('media-file-input').click()">+</button>`;
           }
           await renderFolderMedia(mainView);
         }
       } else if (currentTab === 'html') {
         headerTitle.textContent = 'Applications HTML';
-        headerRight.innerHTML = `<button class="icon-btn primary circle" onclick="document.getElementById('html-file-input').click()">+</button>`;
+        headerRight.innerHTML = `<button type="button" class="icon-btn primary circle" onclick="document.getElementById('html-file-input').click()">+</button>`;
         await renderHtmlApps(mainView);
       } else if (currentTab === 'reddit') {
         headerTitle.textContent = 'Reddit';
@@ -1152,7 +1153,7 @@
             </div>
             <div class="folder-info">
               <div class="folder-name">${escapeHtml(f.name)}</div>
-              <button class="folder-more" onclick="event.stopPropagation(); openFolderMenu('${f.id}', '${escapeHtml(f.name)}')">•••</button>
+              <button type="button" class="folder-more" onclick="event.stopPropagation(); openFolderMenu('${f.id}', '${escapeHtml(f.name)}')">•••</button>
             </div>
           </div>`;
       }
@@ -1163,9 +1164,9 @@
     function promptCreateFolder() {
       openModal(`
         <h3 class="modal-title">Nouveau dossier</h3>
-        <input type="text" id="new-folder-name" class="form-input" placeholder="Nom du dossier (ex: Dossier 1)" autofocus />
-        <button class="sheet-btn primary" onclick="confirmCreateFolder()">Créer</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <input type="text" id="new-folder-name" class="form-input" placeholder="Nom du dossier (ex: Dossier 1)" />
+        <button type="button" class="sheet-btn primary" onclick="confirmCreateFolder()">Créer</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
       setTimeout(() => document.getElementById('new-folder-name')?.focus(), 100);
     }
@@ -1186,9 +1187,9 @@
     function openFolderMenu(id, name) {
       openModal(`
         <h3 class="modal-title">${name}</h3>
-        <button class="sheet-btn" onclick="promptRenameFolder('${id}', '${name}')">Renommer le dossier</button>
-        <button class="sheet-btn danger" onclick="deleteFolder('${id}')">Supprimer le dossier</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn" onclick="promptRenameFolder('${id}', '${name}')">Renommer le dossier</button>
+        <button type="button" class="sheet-btn danger" onclick="deleteFolder('${id}')">Supprimer le dossier</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1196,8 +1197,8 @@
       openModal(`
         <h3 class="modal-title">Renommer le dossier</h3>
         <input type="text" id="rename-folder-input" class="form-input" value="${oldName}" />
-        <button class="sheet-btn primary" onclick="confirmRenameFolder('${id}')">Enregistrer</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn primary" onclick="confirmRenameFolder('${id}')">Enregistrer</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1378,7 +1379,7 @@
     let touchStartX = 0;
     let touchStartY = 0;
     let isScrollingGesture = false;
-    const SCROLL_THRESHOLD = 12; // Seuil de mouvement en pixels pour considérer un scroll
+    const SCROLL_THRESHOLD = 12;
 
     function handleMediaTouchStart(e, id) {
       if (e.touches.length !== 1) return;
@@ -1412,7 +1413,6 @@
     function handleMediaTouchEnd(e, id, idx) {
       clearTimeout(longPressTimer);
 
-      // Si l'utilisateur a fait glisser son doigt pour scroller, on n'ouvre pas la photo
       if (isScrollingGesture) {
         isScrollingGesture = false;
         return;
@@ -1459,16 +1459,16 @@
       const folders = await dbGetAll('folders');
       const targets = folders.filter(f => f.id !== currentFolderId);
       if (targets.length === 0) {
-        openModal(`<h3 class="modal-title">Aucun autre dossier</h3><p style="text-align:center;color:var(--text-dim);">Créez d'abord un second dossier.</p><button class="sheet-btn" onclick="closeModal()">Fermer</button>`);
+        openModal(`<h3 class="modal-title">Aucun autre dossier</h3><p style="text-align:center;color:var(--text-dim);">Créez d'abord un second dossier.</p><button type="button" class="sheet-btn" onclick="closeModal()">Fermer</button>`);
         return;
       }
       let btns = targets.map(f =>
-        `<button class="sheet-btn" onclick="executeBatchAction('${actionType}', '${f.id}')">${escapeHtml(f.name)}</button>`
+        `<button type="button" class="sheet-btn" onclick="executeBatchAction('${actionType}', '${f.id}')">${escapeHtml(f.name)}</button>`
       ).join('');
       openModal(`
         <h3 class="modal-title">${actionType === 'move' ? 'Déplacer vers' : 'Copier vers'}</h3>
         ${btns}
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1585,11 +1585,11 @@
       if (!activeSingleMedia) return;
       openModal(`
         <h3 class="modal-title">${escapeHtml(activeSingleMedia.name)}</h3>
-        <button class="sheet-btn" onclick="promptRenameSingleMedia()">Renommer</button>
-        <button class="sheet-btn" onclick="singleBatchAction('move')">Déplacer vers un dossier</button>
-        <button class="sheet-btn" onclick="singleBatchAction('copy')">Copier vers un dossier</button>
-        <button class="sheet-btn danger" onclick="deleteSingleMedia()">Supprimer</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn" onclick="promptRenameSingleMedia()">Renommer</button>
+        <button type="button" class="sheet-btn" onclick="singleBatchAction('move')">Déplacer vers un dossier</button>
+        <button type="button" class="sheet-btn" onclick="singleBatchAction('copy')">Copier vers un dossier</button>
+        <button type="button" class="sheet-btn danger" onclick="deleteSingleMedia()">Supprimer</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1597,8 +1597,8 @@
       openModal(`
         <h3 class="modal-title">Renommer le fichier</h3>
         <input type="text" id="rename-media-input" class="form-input" value="${escapeHtml(activeSingleMedia.name)}" />
-        <button class="sheet-btn primary" onclick="confirmRenameSingleMedia()">Enregistrer</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn primary" onclick="confirmRenameSingleMedia()">Enregistrer</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1639,7 +1639,7 @@
     async function openSlideshowSetup() {
       const folders = await dbGetAll('folders');
       if (folders.length === 0) {
-        openModal(`<h3 class="modal-title">Aucun dossier</h3><p style="text-align:center;color:var(--text-dim);">Créez d'abord au moins un dossier avec des médias.</p><button class="sheet-btn" onclick="closeModal()">Fermer</button>`);
+        openModal(`<h3 class="modal-title">Aucun dossier</h3><p style="text-align:center;color:var(--text-dim);">Créez d'abord au moins un dossier avec des médias.</p><button type="button" class="sheet-btn" onclick="closeModal()">Fermer</button>`);
         return;
       }
 
@@ -1655,8 +1655,8 @@
         <div style="margin-bottom:14px;">${listHtml}</div>
         <label style="display:block;font-size:13px;color:var(--text-dim);margin-bottom:6px;">Durée par photo (secondes) — Vidéos lues en entier :</label>
         <input type="number" id="diapo-duration" class="form-input" value="3" min="1" max="60" />
-        <button class="sheet-btn primary" onclick="startSlideshow()">Démarrer (Aléatoire)</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn primary" onclick="startSlideshow()">Démarrer (Aléatoire)</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1773,16 +1773,16 @@
     }
 
     /* =====================================================================
-       9. LECTEUR D'APPLICATIONS HTML PLEIN ÉCRAN
+       9. LECTEUR D'APPLICATIONS HTML PLEIN ÉCRAN (BLOB URL COMPLET)
     ===================================================================== */
     document.getElementById('html-file-input').addEventListener('change', async e => {
       const files = Array.from(e.target.files || []);
       for (const file of files) {
-        const content = await file.text();
+        const blob = new Blob([await file.arrayBuffer()], { type: 'text/html;charset=utf-8' });
         await dbPut('htmlApps', {
           id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name: file.name.replace(/\.html?$/i, ''),
-          content,
+          blob,
           createdAt: Date.now()
         });
       }
@@ -1803,7 +1803,7 @@
             <span style="font-weight:600;">${escapeHtml(app.name)}</span>
             <div style="display:flex;gap:10px;align-items:center;">
               <span style="color:var(--accent);font-size:13px;">Lancer</span>
-              <button onclick="event.stopPropagation(); deleteHtmlApp('${app.id}')" style="background:none;border:none;color:var(--danger);font-size:16px;">✕</button>
+              <button type="button" onclick="event.stopPropagation(); deleteHtmlApp('${app.id}')" style="background:none;border:none;color:var(--danger);font-size:16px;">✕</button>
             </div>
           </div>`;
       }
@@ -1815,15 +1815,26 @@
       const apps = await dbGetAll('htmlApps');
       const app = apps.find(a => a.id === id);
       if (!app) return;
+      if (currentRunnerBlobUrl) URL.revokeObjectURL(currentRunnerBlobUrl);
+
+      let sourceBlob = app.blob;
+      if (!sourceBlob && app.content) {
+        sourceBlob = new Blob([app.content], { type: 'text/html;charset=utf-8' });
+      }
+      currentRunnerBlobUrl = URL.createObjectURL(sourceBlob);
       const iframe = document.getElementById('html-iframe');
-      iframe.srcdoc = app.content;
+      iframe.src = currentRunnerBlobUrl;
       document.getElementById('html-runner').classList.add('active');
     }
 
     function closeHtmlRunner() {
       const iframe = document.getElementById('html-iframe');
-      iframe.srcdoc = '';
+      iframe.src = 'about:blank';
       document.getElementById('html-runner').classList.remove('active');
+      if (currentRunnerBlobUrl) {
+        URL.revokeObjectURL(currentRunnerBlobUrl);
+        currentRunnerBlobUrl = null;
+      }
     }
 
     async function deleteHtmlApp(id) {
@@ -1832,19 +1843,19 @@
     }
 
     /* =====================================================================
-       10. ONGLET REDDIT & ENREGISTREMENT DIRECT DANS UN DOSSIER
+       10. ONGLET UNIQUEMENT REDDIT & ENREGISTREMENT DANS UN DOSSIER
     ===================================================================== */
     function renderRedditTab(container) {
       container.innerHTML = `
         <div class="reddit-hero">
           <div style="font-size:28px;font-weight:800;color:var(--reddit);margin-bottom:8px;">Reddit</div>
           <p style="font-size:14px;color:var(--text-dim);margin:0 0 18px;line-height:1.45;">
-            Ouvrez Reddit directement dans une fenêtre complète pour parcourir vos posts, puis importez ici vos photos ou vidéos enregistrées pour les classer dans un dossier.
+            Ouvrez Reddit, puis importez ici la photo ou vidéo enregistrée depuis Reddit pour choisir le dossier où la sauvegarder.
           </p>
-          <a href="https://www.reddit.com" target="_blank" rel="noopener" style="text-decoration:none;display:block;">
-            <button class="sheet-btn reddit">Ouvrir Reddit</button>
+          <a href="https://www.reddit.com" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-bottom:10px;">
+            <button type="button" class="sheet-btn reddit" style="margin-bottom:0;">Ouvrir Reddit</button>
           </a>
-          <button class="sheet-btn primary" onclick="document.getElementById('reddit-file-input').click()">
+          <button type="button" class="sheet-btn primary" style="margin-bottom:0;" onclick="document.getElementById('reddit-file-input').click()">
             Enregistrer un média Reddit dans un dossier
           </button>
         </div>
@@ -1861,20 +1872,20 @@
         openModal(`
           <h3 class="modal-title">Aucun dossier disponible</h3>
           <p style="text-align:center;color:var(--text-dim);">Créez d'abord un dossier dans l'onglet Dossiers.</p>
-          <button class="sheet-btn" onclick="closeModal()">Fermer</button>
+          <button type="button" class="sheet-btn" onclick="closeModal()">Fermer</button>
         `);
         return;
       }
 
       pendingRedditFiles = files;
       const btns = folders.map(f =>
-        `<button class="sheet-btn" onclick="confirmRedditSaveToFolder('${f.id}')">${escapeHtml(f.name)}</button>`
+        `<button type="button" class="sheet-btn" onclick="confirmRedditSaveToFolder('${f.id}')">${escapeHtml(f.name)}</button>`
       ).join('');
 
       openModal(`
         <h3 class="modal-title">Dans quel dossier enregistrer ?</h3>
         ${btns}
-        <button class="sheet-btn" onclick="pendingRedditFiles=[]; closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn" onclick="pendingRedditFiles=[]; closeModal()">Annuler</button>
       `);
     });
 
@@ -1922,8 +1933,8 @@
         <input type="password" inputmode="numeric" maxlength="4" id="pin-new1" class="form-input" placeholder="Nouveau code (4 chiffres)" />
         <input type="password" inputmode="numeric" maxlength="4" id="pin-new2" class="form-input" placeholder="Confirmer le nouveau code" />
         <div id="pin-error-msg" style="color:var(--danger);font-size:13px;margin-bottom:10px;text-align:center;"></div>
-        <button class="sheet-btn primary" onclick="confirmChangePin()">Valider</button>
-        <button class="sheet-btn" onclick="closeModal()">Annuler</button>
+        <button type="button" class="sheet-btn primary" onclick="confirmChangePin()">Valider</button>
+        <button type="button" class="sheet-btn" onclick="closeModal()">Annuler</button>
       `);
     }
 
@@ -1932,7 +1943,7 @@
       const n1 = document.getElementById('pin-new1').value;
       const n2 = document.getElementById('pin-new2').value;
       const err = document.getElementById('pin-error-msg');
-      const currentPin = localStorage.getItem(PIN_STORAGE_KEY);
+      const currentPin = localStorage.getItem(PIN_STORAGE_KEY) || '0507';
 
       if (oldVal !== currentPin) {
         err.textContent = 'Code actuel incorrect.';
